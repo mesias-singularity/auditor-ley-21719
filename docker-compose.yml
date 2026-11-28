@@ -1,0 +1,19 @@
+services:
+  auditor:
+    build: .
+    image: auditor-ley-21719:0.9.0
+    ports:
+      - "8000:8000"
+    environment:
+      AUDIT_OUT_DIR: /data
+      AUDIT_LOG_PATH: /data/audit.jsonl
+      AUDIT_TSA_DISABLED: "0"
+      # AUDIT_API_KEY: "cambie-esta-clave"  # descomente para proteger la API con X-Audit-Token
+    volumes:
+      # Los expedientes (estado, evidencia, PDFs) persisten en ./audit_out del host.
+      - ./audit_out:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

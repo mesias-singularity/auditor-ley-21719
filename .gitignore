@@ -1,0 +1,43 @@
+# ===== Secretos y datos locales: nunca versionar =====
+.env
+*.env
+!.env.example
+
+# ===== Expedientes de auditoría (estado, resultados, evidencia, PDFs) =====
+audit_out/
+reports/
+*.state.json
+*.result.json
+*.evidence.json
+*.evidence.tsr
+*.pdf
+
+# ===== Logs =====
+logs/
+*.log
+*.jsonl
+
+# ===== Bases de datos locales =====
+*.sqlite
+*.sqlite3
+*.db
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# ===== Herramientas =====
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+.idea/
+.vscode/

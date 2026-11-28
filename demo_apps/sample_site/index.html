@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestra de Comercio — Tienda de ejemplo</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #1e293b; background: #f8fafc; }
+  header { background: #0f172a; padding: 14px 24px; }
+  nav { display: flex; gap: 18px; max-width: 900px; margin: 0 auto; }
+  nav a { color: #5eead4; text-decoration: none; font-family: Arial, sans-serif; font-size: 14px; }
+  main { max-width: 900px; margin: 32px auto; padding: 0 24px; }
+  h1 { font-size: 28px; color: #0f172a; }
+  form { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; display: grid; gap: 12px; max-width: 460px; }
+  label { font-family: Arial, sans-serif; font-size: 13px; display: grid; gap: 4px; }
+  input, textarea { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+  button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 14px; cursor: pointer; }
+  footer { border-top: 1px solid #e2e8f0; margin-top: 48px; padding: 18px 24px; text-align: center; font-family: Arial, sans-serif; font-size: 13px; color: #475569; }
+  footer a { color: #0f766e; }
+  .cmp-banner { position: fixed; left: 0; right: 0; bottom: 0; background: #0f172a; color: #e2e8f0; padding: 16px 24px; font-family: Arial, sans-serif; font-size: 13px; }
+  .cmp-banner p { margin: 0 0 10px; max-width: 900px; }
+  .cmp-banner .acciones { display: flex; gap: 12px; align-items: center; }
+  .cmp-banner button { background: #0f766e; }
+  .cmp-banner button.secundario { background: #334155; }
+  .cmp-banner a { color: #5eead4; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+<main>
+  <h1>Muestra de Comercio</h1>
+  <p>Tienda ficticia de demostración incluida en el repositorio <b>auditor-ley-21719</b> para
+  probar el motor de auditoría de forma <b>offline</b>, sin escanear sitios de terceros.
+  Este sitio es deliberadamente simple: una portada, una política de privacidad y un
+  formulario de contacto.</p>
+
+  <h2>Escríbenos</h2>
+  <form action="#" method="post">
+    <label>Nombre <input type="text" name="nombre" placeholder="Tu nombre"></label>
+    <label>Email <input type="email" name="email" placeholder="tucorreo@ejemplo.cl"></label>
+    <label>Mensaje <textarea name="mensaje" rows="4" placeholder="¿En qué podemos ayudarte?"></textarea></label>
+    <button type="submit">Enviar</button>
+  </form>
+</main>
+<footer>
+  <p>
+    <a href="privacidad.html">Política de privacidad</a> ·
+    <a href="mailto:privacidad@muestra-ejemplo.cl">privacidad@muestra-ejemplo.cl</a>
+  </p>
+  <p>Sitio ficticio de prueba — no realiza ventas reales.</p>
+</footer>
+
+<div id="cookie-consent-banner" class="cmp-banner" role="dialog" aria-label="Aviso de cookies">
+  <p>Este sitio utiliza cookies y tecnologías similares para recordar tus preferencias.
+  Puedes aceptar todas o elegir solo las necesarias.</p>
+  <div class="acciones">
+    <button id="cookie-accept-all" type="button">Aceptar</button>
+    <button id="cookie-accept-necessary" type="button" class="secundario">Solo necesarias</button>
+    <a href="privacidad.html#cookies">Configurar</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'auditor21719_consent';
+  var banner = document.getElementById('cookie-consent-banner');
+  function ocultar() { if (banner) { banner.style.display = 'none'; } }
+  if (localStorage.getItem(KEY)) { ocultar(); }
+  function elegir(valor) { localStorage.setItem(KEY, valor); ocultar(); }
+  var aceptar = document.getElementById('cookie-accept-all');
+  var necesarias = document.getElementById('cookie-accept-necessary');
+  if (aceptar) { aceptar.addEventListener('click', function () { elegir('aceptado'); }); }
+  if (necesarias) { necesarias.addEventListener('click', function () { elegir('necesarias'); }); }
+})();
+</script>
+</body>
+</html>
